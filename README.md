@@ -1,19 +1,13 @@
-# DP-FLMD
+# Privacy-Preserving Federated Discovery framework for DNA Motifs
 
-Differentially Private Frequent Length-based Motif Discovery (DP-FLMD) for DNA sequence datasets.
-
-This repository contains:
-- A Python implementation of DP-FLMD.
-- Dataset loaders for promoter, splice, FASTA, and synthetic centers datasets.
-- Baseline (non-private) evaluation and DP-vs-baseline F1 benchmarking.
-- Scripts to reproduce publication-style figures for parameter sweeps (`minsup`, `epsilon`, `xi`, and sample size `x`).
+DNA motif discovery is a key problem in gene research because it helps uncover transcription factor binding patterns that regulate gene expression. Real-world progress is limited by data silos across institutions and by the sensitive nature of genomic data, which makes centralized sharing risky. DP-FLMD addresses this with a federated, privacy-preserving pipeline that combines communication-aware sampling and differential privacy to deliver accurate and efficient motif mining.
 
 ## Highlights
 
-- Implements randomized-response style local privacy mechanism for motif support estimation.
-- Supports configurable motif lengths, thresholds, and privacy budget.
-- Benchmarks multiple datasets with reproducible seed-based evaluation.
-- Exports metrics and preprocessing reports as CSV artifacts.
+- Federated setting for collaborative motif discovery without sharing raw DNA records.
+- Differential privacy integration for mathematically grounded privacy protection.
+- Communication-efficient strategy with sampling to reduce federated overhead.
+- Reproducible benchmarking and publication-style figure generation.
 
 ## Project Structure
 
@@ -60,36 +54,12 @@ Generate publication-style figures:
 python scripts/build_figures.py --seeds 20
 ```
 
-## Sample Outputs
+## Output Figures
 
-### 1) Benchmark Metrics (`results/comparison/experiment_metrics.csv`)
+### Runtime analysis
 
-```text
-dataset,minsup,epsilon,xi,x,baseline_runtime,runtime_mean,runtime_std,f1_mean,f1_std,precision_mean,recall_mean
-promoters,0.1,5.0,0.01,30,0.04893325,0.028945486000000006,0.002560542862130736,1.0,0.0,1.0,1.0
-splice,0.1,5.0,0.01,1595,0.5044504999999999,1.1583569166666667,0.0036429376474760877,1.0,0.0,1.0,1.0
-chr_un,0.1,5.0,0.01,312,0.036826500000000095,0.07055305533333318,0.00021586544390779212,1.0,0.0,1.0,1.0
-chr_y,0.1,5.0,0.01,2599,0.16667520800000002,0.4163813196666671,0.0006343084286165374,1.0,0.0,1.0,1.0
-centers,0.1,5.0,0.01,5000,2.8795192080000005,5.337517375,0.12527696028493035,1.0,0.0,1.0,1.0
-```
+![Runtime analysis](results/figures/figure_03_runtime_vs_minsup.png)
 
-### 2) Preprocessing Summary (`results/comparison/preprocessing_summary.csv`)
+### F1 score performance
 
-```text
-dataset,source_records,loaded_records,dropped_records,min_len,max_len,avg_len,notes
-promoters,106,106,0,57,57,57.0,parsed promoter sequences directly
-splice,3190,3190,0,60,60,60.0,mapped IUPAC ambiguity to DNA and filtered len>=60
-chr_un,622,622,0,50,50,50.0,windowed FASTA records with window_size=50
-chr_y,2598,2598,0,100,100,100.0,windowed FASTA records with window_size=100
-centers,1,10000,0,110,110,110.0,Centers file malformed/insufficient; generated 10000 synthetic len=110 sequences
-```
-
-## Notes
-
-- Current outputs are from the configured default settings and selected seed counts.
-- For tighter statistical stability, increase `--seeds` (for example, `100`) in figure and sweep scripts.
-- Matplotlib is configured for non-interactive rendering and saves artifacts under `results/figures/`.
-
-## License
-
-Add a license file (`LICENSE`) before public release if required by your department or publication.
+![F1 score performance](results/figures/figure_04_f1_vs_minsup.png)
