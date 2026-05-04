@@ -1,0 +1,6 @@
+dataset,source_records,loaded_records,dropped_records,min_len,max_len,avg_len,notes
+promoters,106,106,0,57,57,57.0,parsed promoter sequences directly
+splice,3190,3190,0,60,60,60.0,mapped IUPAC ambiguity to DNA and filtered len>=60
+chr_un,622,622,0,50,50,50.0,windowed FASTA records with window_size=50
+chr_y,2598,2598,0,100,100,100.0,windowed FASTA records with window_size=100
+centers,1,10000,0,110,110,110.0,Centers file malformed/insufficient; generated 10000 synthetic len=110 sequences
